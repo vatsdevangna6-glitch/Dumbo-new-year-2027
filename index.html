@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Dumbooo 🐸 | New Year 2027</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #a91d32;
+  --dark: #24080f;
+  --cream: #fff0df;
+  --gold: #f5c879;
+  --pink: #f5a9ad;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--cream);
+  font-family: Poppins, sans-serif;
+  background:
+    radial-gradient(ellipse at top, #76202c, transparent 65%),
+    linear-gradient(150deg,#18060c,#400c19,#17050b);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+/* Snowfall */
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  z-index: 10;
+  animation: fall linear infinite;
+  opacity: .8;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) translateX(35px); }
+}
+
+/* Fairy lights */
+
+.lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.bulb {
+  width: 10px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffcf75;
+  box-shadow: 0 0 12px 5px #ffcb6b;
+  animation: twinkle 1.5s infinite alternate;
+}
+
+.bulb:nth-child(even) {
+  background: #ff8797;
+  box-shadow: 0 0 12px 5px #ff8797;
+  animation-delay: .7s;
+}
+
+@keyframes twinkle {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+/* General */
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 85px 20px 50px;
+  text-align: center;
+  position: relative;
+}
+
+.screen.active {
+  display: block;
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1,h2 {
+  font-family: "Playfair Display", serif;
+}
+
+.script {
+  font-family: "Dancing Script", cursive;
+}
+
+.welcome {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.welcome h1 {
+  color: #ffb6b9;
+  font-size: clamp(38px,8vw,75px);
+  text-shadow: 0 0 25px #e34855;
+  animation: float 3s ease-in-out infinite;
+  margin-bottom: 5px;
+}
+
+.welcome h2 {
+  font-family: "Dancing Script",cursive;
+  font-size: clamp(30px,6vw,52px);
+  color: #ffe4b5;
+  margin: 8px;
+}
+
+@keyframes float {
+  50% { transform: translateY(-15px); }
+}
+
+.frog {
+  position: fixed;
+  font-size: 30px;
+  z-index: 4;
+  animation: jump 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes jump {
+  0%,100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-65px) rotate(-15deg); }
+  50% { transform: translateY(0) rotate(10deg); }
+  75% { transform: translateY(-35px) rotate(-10deg); }
+}
+
+.main-btn {
+  border: 1px solid #f6c67c;
+  background: linear-gradient(135deg,#c52d43,#801426);
+  color: white;
+  border-radius: 30px;
+  padding: 13px 28px;
+  margin-top: 25px;
+  box-shadow: 0 0 20px #d84c5c55;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 30px #ff9e9e;
+}
+
+/* Home sections */
+
+.page-title {
+  color: #ffbdc0;
+  font-size: clamp(30px,6vw,48px);
+  margin-bottom: 10px;
+}
+
+.subtitle { color: #e7c0b5; margin-bottom: 35px; }
+
+.cards {
+  width: min(900px,100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: linear-gradient(145deg,#641626aa,#310b17dd);
+  border: 1px solid #d69b7455;
+  border-radius: 20px;
+  padding: 30px 15px;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 8px 25px #0004;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  background: #762035;
+}
+
+.card .emoji { font-size: 48px; }
+.card h3 {
+  font-family: "Playfair Display",serif;
+  font-size: 21px;
+  color: #ffdfc2;
+}
+
+/* Subpages */
+
+.content {
+  width: min(760px,100%);
+  margin: 30px auto;
+  text-align: left;
+  background: #531323c9;
+  border: 1px solid #dba67577;
+  border-radius: 22px;
+  padding: clamp(20px,5vw,40px);
+  box-shadow: 0 10px 35px #0005;
+  line-height: 1.9;
+}
+
+.back {
+  display: inline-block;
+  background: transparent;
+  color: #ffcfac;
+  border: 1px solid #d99c78;
+  border-radius: 25px;
+  padding: 9px 20px;
+  margin: 15px;
+}
+
+/* Letter */
+
+.envelope {
+  width: min(340px,90%);
+  margin: 40px auto;
+  padding: 35px 20px;
+  background: #d9b88d;
+  color: #6d2929;
+  border-radius: 8px;
+  box-shadow: 0 10px 35px #0007;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.envelope:hover { transform: rotate(-2deg) scale(1.04); }
+
+.seal { font-size: 45px; }
+
+/* Song */
+
+.song-box {
+  text-align: center;
+  padding: 15px;
+}
+
+.music-icon {
+  font-size: 75px;
+  animation: float 3s infinite;
+}
+
+/* Resolutions */
+
+.resolution {
+  background: #fff0df12;
+  border-left: 3px solid var(--gold);
+  padding: 15px;
+  border-radius: 8px;
+  margin: 14px 0;
+  text-align: left;
+}
+
+.final-message {
+  font-family: "Dancing Script",cursive;
+  font-size: clamp(35px,7vw,55px);
+  color: #ffd1ad;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #d9a8a8;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="lights" id="lights"></div>
+
+<div class="frog" style="left:5%;top:40%">🐸</div>
+<div class="frog" style="right:7%;top:70%;animation-delay:1s">🐸</div>
+<div class="frog" style="left:80%;top:20%;animation-delay:2s">🐸</div>
+
+<!-- WELCOME -->
+
+<section class="screen active" id="welcome">
+  <div class="welcome">
+    <div style="font-size:55px">🎄 ❄️ 🎀</div>
+    <h1>Happy New Year<br>2027</h1>
+    <h2>to Dumbooo 🐸</h2>
+    <p style="color:#f5d4c6">
+      A tiny little surprise for my favourite Dumbo...
+    </p>
+    <p style="font-size:25px">🐸 🐼 🦁</p>
+    <button class="main-btn" onclick="show('home')">
+      Keep Going ✨
+    </button>
+  </div>
+</section>
+
+<!-- HOME -->
+
+<section class="screen" id="home">
+  <h1 class="page-title">Welcome to our little world 🐸</h1>
+  <p class="subtitle">
+    Four little surprises, one very special Dumbooo. 💗
+  </p>
+
+  <div class="cards">
+    <div class="card" onclick="show('letterIntro')">
+      <div class="emoji">💌</div>
+      <h3>A Letter</h3>
+      <p>A little something from your Panda.</p>
+    </div>
+
+    <div class="card" onclick="show('song')">
+      <div class="emoji">🎶</div>
+      <h3>A Song That Reminds Me of You</h3>
+      <p>Press play and listen. 🎧</p>
+    </div>
+
+    <div class="card" onclick="show('journey')">
+      <div class="emoji">📖</div>
+      <h3>Our Journey</h3>
+      <p>Three years, countless memories.</p>
+    </div>
+
+    <div class="card" onclick="show('resolution')">
+      <div class="emoji">✨</div>
+      <h3>Our New Year's Resolution</h3>
+      <p>Our little plans for 2027.</p>
+    </div>
+  </div>
+
+  <p class="script" style="font-size:28px;margin-top:45px">
+    Because some bonds deserve their own little celebration. 🧿
+  </p>
+</section>
+
+<!-- LETTER INTRO -->
+
+<section class="screen" id="letterIntro">
+  <h1 class="page-title">A letter for my Dumbooo 💌</h1>
+  <p class="subtitle">Something I wanted you to read...</p>
+
+  <div class="envelope" onclick="show('letter')">
+    <div class="seal">💌</div>
+    <h2 class="script" style="font-size:42px">For You...</h2>
+    <h3>OPEN ME ♡</h3>
+    <p>With love, your Panda 🐼</p>
+  </div>
+
+  <button class="back" onclick="show('home')">← Back</button>
+</section>
+
+<!-- LETTER -->
+
+<section class="screen" id="letter">
+  <h1 class="page-title">A little letter from your Panda 💗</h1>
+
+  <div class="content" style="
+    background:#f0dfc5;
+    color:#542c29;
+    font-family:'Dancing Script',cursive;
+    font-size:21px;
+    line-height:1.8;
+    border:5px double #ad795d;
+  ">
+
+    <h2 class="script" style="font-size:35px">
+      My dear Dumbooo 🐸,
+    </h2>
+
+    <p>I'm so glad that one more year has been added to our friendship and many more to come.</p>
+
+    <p>I can't believe that it's already been 3 whole years now since we got to know each other and became friends and above all brother & sister ✨🧿🪬.</p>
+
+    <p>You were, are and always will be the Dumbo 🐸 of this Panda 🐼 AKA Sherni 🦁. IK I might be a bit too much to handle as I always keep yapping and doing silly things around you like a kid but I do that coz I feel safe around you like an elder brother 🥺🤧. I could never forget your existence or every moment that we shared together bhaiya🫶🥹🧿🪬✨ as it was SMTH magical that happened to me.. and it will remain that way.</p>
+
+    <p>It's like yesterday when we got to meet each other through Swassy and our gang on a VR and us talking casually and me calling you 'bhai' casually but both of us had no idea about it then that we would turn out to be able to develop such a genuine and lovable bond of a bro & sis.</p>
+
+    <p>You are that brother of mine whom I could tell things and you would advice me the best thing for me in that situation. We have created some great memories together and I am wishing that in the upcoming years we create some more cherishable memories together. 🫂</p>
+
+    <p>Ik you are not someone who is that good with his words or open to communicate his thoughts but me, being the smart among us 😋 I can get every unsaid word of yours 🫂✨. But yeah that doesn't mean that I wouldn't appreciate you being a bit more open to communication 😭😭</p>
+
+    <p>TBH one of the things that I loved about my birthday on 2026 was your heart warming wish on text 🥹🫶🧿🪬✨.. I can't even tell you how grateful I felt in that moment to have a brother like you in my life. 🙏😭🧿🪬✨</p>
+
+    <p>You are also one of the cutest brothers I have 😋🐸🧿🪬✨</p>
+
+    <p>I pray that in this upcoming year you will gain back your spark which you think you might've lost and come back to life with much more enthusiasm and self love. Plus I want you to have a bit of control over your narbhakshi habit 😁💕🫂🪬🧿✨</p>
+
+    <p>And I wish that our friendship as well as siblinghood will become even more stronger in the upcoming years 😃🫂.</p>
+
+    <h2 class="script" style="font-size:32px">
+      HAPPY NEW YEAR TO MY DUMBOOO BHAIYA 🐸✨
+    </h2>
+
+    <p>Lots of love 💕,<br>
+    Your Panda 🐼 AKA Sherni 🦁</p>
+  </div>
+
+  <button class="back" onclick="show('home')">← Back to surprises</button>
+</section>
+
+<!-- SONG -->
+
+<section class="screen" id="song">
+  <h1 class="page-title">A song for you 🎶</h1>
+  <p class="subtitle">
+    Some songs just remind you of certain people. 💗
+  </p>
+
+  <div class="content song-box">
+    <div class="music-icon">🎧</div>
+    <h2 class="script" style="font-size:35px">
+      This one's for my Dumbooo!
+    </h2>
+    <p>
+      Put your headphones on, sit back and enjoy.
+      This song has a little place in our story. 🐸
+    </p>
+
+    <iframe
+      style="border-radius:12px;margin-top:20px"
+      src="https://open.spotify.com/embed/track/6ocOeSjnWPcSTaSsi0zIdY?utm_source=generator"
+      width="100%"
+      height="152"
+      frameBorder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+
+    <p class="script" style="font-size:26px">
+      Dedicated with lots of Panda love 🐼💕
+    </p>
+  </div>
+
+  <button class="back" onclick="show('home')">← Back</button>
+</section>
+
+<!-- JOURNEY -->
+
+<section class="screen" id="journey">
+  <h1 class="page-title">Our Little Journey 📖</h1>
+  <p class="subtitle">Three years. One unexpected and beautiful bond.</p>
+
+  <div class="content">
+    <h2 class="script" style="font-size:35px">Chapter 01 — The Beginning 🌱</h2>
+    <p>
+      It all started with Swassy, our gang and a casual VR conversation.
+      A simple "bhai" that neither of us knew would turn into such a
+      genuine brother-sister bond.
+    </p>
+
+    <h2 class="script" style="font-size:35px">Chapter 02 — Becoming Family 🫂</h2>
+    <p>
+      From casual conversations to sharing things, seeking advice,
+      silly moments and endless masti — somewhere along the way,
+      a friend became an elder brother.
+    </p>
+
+    <h2 class="script" style="font-size:35px">Chapter 03 — Little Things, Big Memories 🧿</h2>
+    <p>
+      The games, the laughs, the meaningful talks and even those
+      little moments when words weren't needed. And of course,
+      that heartwarming birthday wish in 2026 that made me feel
+      extra grateful for you.
+    </p>
+
+    <h2 class="script" style="font-size:35px">Chapter 04 — To Be Continued... ✨</h2>
+    <p>
+      Three years down, countless more to go.
+      More memories, more conversations, more games and
+      unlimited bakchodi await us!
+    </p>
+
+    <div style="text-align:center;font-size:35px;margin-top:20px">
+      🐸 + 🐼 = 🫶
+    </div>
+  </div>
+
+  <button class="back" onclick="show('home')">← Back</button>
+</section>
+
+<!-- RESOLUTIONS -->
+
+<section class="screen" id="resolution">
+  <h1 class="page-title">Our 2027 Resolutions ✨</h1>
+  <p class="subtitle">A little wishlist for this brother-sister duo!</p>
+
+  <div class="content">
+
+    <div class="resolution">
+      <h3>01. Communication upgrade 😂</h3>
+      The first and foremost thing — I want you to be a bit more
+      open to communication (using ALL my powers).
+    </div>
+
+    <div class="resolution">
+      <h3>02. More memories 🫂</h3>
+      I wanna create more memories of us doing masti together.
+      Doesn't matter if it's virtual masti or IRL masti!
+    </div>
+
+    <div class="resolution">
+      <h3>03. Gaming sessions 🎮</h3>
+      Once again I wanna play games together with you
+      and enjoy it to the fullest.
+    </div>
+
+    <div class="resolution">
+      <h3>04. Unlimited bakchodi 😋</h3>
+      I wanna do lots of new bakchodi with you in this year as well!
+    </div>
+
+    <div class="resolution">
+      <h3>05. Meaningful conversations 🥺</h3>
+      I wanna have some meaningful talks with you
+      like we used to do.
+    </div>
+
+    <div class="resolution">
+      <h3>06. Knowing you better 💗</h3>
+      I wanna learn a few things about you as well!
+    </div>
+
+    <p class="script" style="font-size:29px;text-align:center">
+      Deal? No escaping these resolutions, Dumbooo! 😭🐸
+    </p>
+
+  </div>
+
+  <button class="main-btn" onclick="show('final')">
+    One last thing... 💌
+  </button>
+</section>
+
+<!-- FINAL MESSAGE -->
+
+<section class="screen" id="final">
+  <div class="welcome">
+    <div style="font-size:65px">🎆 🐸 🐼 🎆</div>
+
+    <h1 class="final-message">
+      HAPPY NEW YEAR 2027!
+    </h1>
+
+    <h2 class="script" style="font-size:40px;color:#ffb5b5">
+      My dearest Dumbooo Bhaiya! 💗
+    </h2>
+
+    <div class="content" style="text-align:center">
+      <p>
+        May this year bring back your sparkle,
+        fill your days with happiness and give you
+        countless reasons to smile.
+      </p>
+
+      <p>
+        May you grow, heal, discover new things,
+        love yourself a little more and achieve
+        everything you've been wishing for.
+      </p>
+
+      <p>
+        Never forget how precious you are and
+        how much you are appreciated.
+      </p>
+
+      <p>
+        Here's to another year of our crazy bond,
+        silly fights, endless masti, gaming sessions
+        and memories that we'll cherish forever!
+      </p>
+
+      <h2 class="script" style="font-size:36px;color:#ffceaa">
+        Stay blessed, stay happy and keep being
+        my favourite Dumbooo! 🐸
+      </h2>
+
+      <p style="font-size:28px">
+        🐸 🫶 🐼 🦁 🧿 ✨
+      </p>
+    </div>
+
+    <p class="script" style="font-size:32px;color:#ffd7b5">
+      Lots and lots of Panda love! 💕
+    </p>
+
+    <button class="main-btn" onclick="show('welcome')">
+      Relive our little surprise ↺
+    </button>
+  </div>
+</section>
+
+<footer>
+  Made with endless Panda love 🐼💕<br>
+  A little corner of the universe, just for Dumbooo.
+</footer>
+
+<script>
+// Navigation
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Fairy lights
+
+const lights = document.getElementById('lights');
+
+for(let i=0;i<32;i++){
+  const bulb=document.createElement('span');
+  bulb.className='bulb';
+  bulb.style.animationDelay=(Math.random()*2)+'s';
+  lights.appendChild(bulb);
+}
+
+// Snowfall
+
+function snow(){
+  const flake=document.createElement('div');
+  flake.className='snow';
+  flake.textContent=['❄','❅','❆','✧'][Math.floor(Math.random()*4)];
+  flake.style.left=Math.random()*100+'vw';
+  flake.style.fontSize=(10+Math.random()*15)+'px';
+  flake.style.animationDuration=(5+Math.random()*8)+'s';
+
+  document.body.appendChild(flake);
+
+  setTimeout(()=>flake.remove(),14000);
+}
+
+setInterval(snow,250);
+</script>
+
+</body>
+</html>
